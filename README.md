@@ -1,103 +1,104 @@
 # Complaint Management System
 
-A Java-based desktop application for managing and tracking complaints. Register complaints, check their status, and manage submissions through an easy-to-use admin panel.
+A simple, straightforward Java desktop app for handling complaints. Users can file complaints, track them, and admins can manage everything from one central dashboard.
 
-## Features
+## What You Can Do
 
-- **Register Complaints** - Submit new complaints with department selection and detailed description
-- **Check Status** - Look up complaint status by complaint number
-- **Admin Panel** - View all complaints in a clean table, add solutions, and manage submissions  
-- **Report View** - See a summary of all complaints
-- **Data Persistence** - Complaints are saved automatically to a file
+- **File a Complaint** - Submit your issue, pick a department, and describe what's wrong
+- **Track Your Complaint** - Enter your complaint number anytime to see where things stand
+- **Admin Dashboard** - See all complaints in one place, add solutions, and keep things organized
+- **View All Reports** - Get a complete overview of every complaint in the system
+- **Auto-Save** - Everything gets saved automatically, no worries about losing data
 
-## Requirements
+## What You Need
 
-- Java 8 or higher
+- Java 8 or newer
 
-## Setup & Build
+## Getting Started
 
-### Quick Start (Easiest Way)
-
-**Windows:**
-```cmd
-build.bat
-java CGClient
-```
-
-**Linux/Mac:**
-```bash
-bash build.sh
-java CGClient
-```
-
-### Step-by-Step Setup
-
-**On Linux/Mac:**
-```bash
-git clone https://github.com/sandesh-sapkota/Complaint-Management-System.git
-cd Complaint-Management-System
-bash build.sh
-java CGClient
-```
+### The Easy Way (Recommended)
 
 **On Windows:**
 ```cmd
-git clone https://github.com/sandesh-sapkota/Complaint-Management-System.git
-cd Complaint-Management-System
 build.bat
-java CGClient
+java -cp bin CGClient
 ```
 
-**Manual Build:**
+**On Mac/Linux:**
+```bash
+bash build.sh
+java -cp bin CGClient
+```
+
+### If You're Cloning from GitHub
+
+**Mac/Linux:**
+```bash
+cd Complaint-Management-System
+bash build.sh
+java -cp bin CGClient
+```
+
+**Windows:**
+```cmd
+cd Complaint-Management-System
+build.bat
+java -cp bin CGClient
+```
+
+### Manual Build (If Scripts Don't Work)
+
 ```bash
 mkdir bin
 javac -source 1.8 -target 1.8 -d bin src/*.java
-java CGClient
+java -cp bin CGClient
 ```
 
-## How to Use
+## How to Use the App
 
-1. **Register a Complaint** - Click button 1 to file a new complaint, select department, write details
-2. **Check Status** - Click button 2 and enter your complaint number to see if solution is provided
-3. **Admin Panel** - Click button 3, enter password (see below) to view all complaints and add solutions
-4. **View Report** - Click button 4 to see all complaints in a report
+1. **Submit a Complaint** - Hit button 1, pick which department your complaint is about, then explain what the issue is
+2. **Check Status** - Press button 2, put in your complaint number, and you'll see if someone's working on it or if there's already a solution
+3. **Admin Panel** - Click button 3 and enter the password to see every complaint. You can review them and add solutions
+4. **See the Report** - Click button 4 to view a summary of all complaints ever filed
 
-## Admin Access
+## Admin Login
 
-To access the admin panel:
-- **Password:** `implementer` (hint: First letter is 'i')
+Need to access the admin panel? Here's the password:
+- **Password:** `implementer`
 
-## Project Structure
+## What's Inside
 
 ```
 Complaint-Management-System/
-├── src/
-│   ├── CGClient.java        (Entry point)
-│   ├── ComplaintGUI.java    (Main menu window)
-│   ├── compRegister.java    (Complaint registration form)
-│   ├── compStatus.java      (Status checker)
+├── src/                     (Source code)
+│   ├── CGClient.java        (Where everything starts)
+│   ├── ComplaintGUI.java    (Main menu you see)
+│   ├── compRegister.java    (Complaint form)
+│   ├── compStatus.java      (Status lookup)
 │   ├── compCheck.java       (Admin panel)
 │   ├── compReport.java      (Report view)
-│   ├── compFile.java        (Data persistence)
-│   └── complaint.java       (Data model)
-├── bin/                     (Compiled .class files)
-├── build.sh                 (Build script for Linux/Mac)
+│   ├── compFile.java        (Saves your data)
+│   └── complaint.java       (Complaint object)
+├── bin/                     (Compiled Java files)
+├── build.sh                 (Build script for Mac/Linux)
 ├── build.bat                (Build script for Windows)
-├── run.sh                   (Run script for Linux/Mac)
-├── run.bat                  (Run script for Windows)
-└── README.md
+├── run.sh                   (Quick run for Mac/Linux)
+├── run.bat                  (Quick run for Windows)
+└── README.md                (This file)
 ```
 
-## How It Works
+## Behind the Scenes
 
-- Complaints are stored in a file (auto-created in system temp directory)
-- Each complaint gets a unique number
-- Admin can view all complaints and provide solutions
-- Solutions are saved and displayed when users check their complaint status
+Here's how it all works:
 
-## Notes
+- **Data Storage** - Your complaints are saved to a file automatically, no database needed
+- **Unique Numbers** - Every complaint gets its own ID so you can track it
+- **Admin Review** - Admins can see all complaints, add notes and solutions
+- **Status Updates** - When a solution is added, it shows up when you check your complaint status
 
-- No database required - works standalone with file-based storage
-- Cross-platform - runs on Windows, Mac, and Linux
-- Fully compiled and ready to run once built
+## Quick Notes
+
+- **Super Simple** - No databases, no servers, just run it and go
+- **Works Everywhere** - Runs on Windows, Mac, and Linux the exact same way
+- **Ready to Roll** - Just build and run, everything's included
 
